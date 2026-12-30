@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="description" content="五位像素角色的對戰動畫，收錄十五招一般技能、五招雙向大招與角色特寫。"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VSAI｜像素對戰動畫</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101010;color:#f6f6f6;font:16px/1.6 system-ui,sans-serif;scroll-padding-top:88px}body{margin:auto;width:min(100% - 32px,960px);padding-bottom:56px}header,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between;padding:24px 0 18px;border-bottom:1px solid #383838}h1,h2,p{margin:0}h1{font-size:clamp(21px,3vw,28px)}b{letter-spacing:.12em}small,p{color:#bcbcbc}button,a{display:inline-block;background:#252525;color:#eee;border:1px solid #414141;padding:9px 15px;border-radius:6px;text-decoration:none;cursor:pointer;font:600 15px/1.5 system-ui}button:hover,a:hover{background:#393939;border-color:#888}button[aria-pressed=true],.back{background:#eee;color:#111;border-color:#eee}.back:hover{background:#ccc}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:3px}nav{margin:18px 0 10px}nav button{flex:1;white-space:nowrap}#skills button{font-size:14px;flex:auto;padding-inline:10px}.stage{position:relative;max-width:800px;aspect-ratio:20/9;margin:20px auto;overflow:hidden;background:#191919}img{display:block;max-width:100%;margin:auto;image-rendering:pixelated}.stage img{width:100%;position:absolute;inset:0}#info{margin:0 0 14px}strong{color:#fff}footer{border-top:1px solid #383838;margin-top:22px;padding-top:18px}footer small{margin-right:12px}.bar{position:sticky;top:0;background:#101010;z-index:3;display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #444;margin-bottom:20px}.bar h2{font-size:18px}.wide{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;min-width:610px}td,th{padding:11px 13px;border:1px solid #424242;text-align:left;vertical-align:top}th{background:#333}td:first-child{white-space:nowrap}tr:nth-child(even){background:#1d1d1d}article h2{margin:34px 0 12px;font-size:21px}article p,li{margin:12px 0;color:#ddd;line-height:1.85}article a{padding:1px 6px;text-decoration:underline}article ul{padding-left:22px}#view>img{margin:20px auto}#view h3{border-top:1px solid #444;padding-top:20px}#gallery img{margin:8px auto 22px} [hidden]{display:none!important}@media(max-width:640px){button,a{font-size:14px;padding:8px 10px}header{padding-top:14px}nav button{flex:auto}.bar{gap:10px}.bar h2{font-size:16px}}
+</style>
+<main id="home"><header><h1><b>VSAI</b>　動畫總覽</h1><small>5 位角色　／　15 招一般技能　／　5 招大招</small></header>
+<nav id="cast"></nav><div class="row" id="skills"></div><div class="stage"><img id="preview"></div><p id="info"></p>
+<div class="row"><a href="#replay">大招重播</a><a href="#portrait">特寫過場</a></div>
+<footer><small>更多展示</small><a href="#core">基礎動作</a><a href="#food">食物圖鑑</a><a href="#normal">一般技能</a><a href="#intro">雙向過場</a></footer></main>
+<section id="detail" hidden><div class="bar"><button class="back" id="back">← 回到總覽</button><h2 id="heading"></h2></div><div id="view"></div></section>
+<script>
+const rows=[["麥當勞叔叔", "Ronald", "Ronald", [["薯條機關槍", "Ronald-1.gif", "一般技能"], ["雞塊雜耍", "Ronald-2.gif", "一般技能"], ["甜筒螺旋鑽", "Ronald-3.gif", "一般技能"], ["HAPPY BURST　P1", "Ronald-P1.gif", "大招含過場　4.56 秒"], ["HAPPY BURST　P2", "Ronald-P2.gif", "大招含過場　4.56 秒"], ["過場特寫", "Ronald-P1-panel.png", "角色特寫"]]], ["肯德基爺爺", "Colonel", "Colonel", [["巨雞腿重槌", "Colonel-1.gif", "一般技能"], ["紙包雞氣功", "Colonel-2.gif", "一般技能"], ["蛋塔飛輪", "Colonel-3.gif", "一般技能"], ["BUCKET BOOM　P1", "Colonel-P1.gif", "大招含過場　4.56 秒"], ["BUCKET BOOM　P2", "Colonel-P2.gif", "大招含過場　4.56 秒"], ["過場特寫", "Colonel-P1-panel.png", "角色特寫"]]], ["奶昔大哥", "Grimace", "Grimace", [["草莓奶昔連射", "Grimace-1.gif", "一般技能"], ["冰炫風旋風", "Grimace-2.gif", "一般技能"], ["巧克力聖代冰浪", "Grimace-3.gif", "一般技能"], ["FROST WAVE　P1", "Grimace-P1.gif", "大招含過場　4.56 秒"], ["FROST WAVE　P2", "Grimace-P2.gif", "大招含過場　4.56 秒"], ["過場特寫", "Grimace-P1-panel.png", "角色特寫"]]], ["漢堡神偷", "Hamburglar", "Hamburglar", [["麥香魚滑擊", "Hamburglar-1.gif", "一般技能"], ["雙層牛肉夾擊", "Hamburglar-2.gif", "一般技能"], ["大麥克重壓", "Hamburglar-3.gif", "一般技能"], ["GRAND HEIST　P1", "Hamburglar-P1.gif", "大招含過場　4.56 秒"], ["GRAND HEIST　P2", "Hamburglar-P2.gif", "大招含過場　4.56 秒"], ["過場特寫", "Hamburglar-P1-panel.png", "角色特寫"]]], ["大鳥姐姐", "Birdie", "Birdie", [["薯餅迴力鏢", "Birdie-1.gif", "一般技能"], ["滿福堡空投", "Birdie-2.gif", "一般技能"], ["鬆餅彈跳", "Birdie-3.gif", "一般技能"], ["DAWN DIVE　P1", "Birdie-P1.gif", "大招含過場　4.56 秒"], ["DAWN DIVE　P2", "Birdie-P2.gif", "大招含過場　4.56 秒"], ["過場特寫", "Birdie-P1-panel.png", "角色特寫"]]]],$=id=>document.getElementById(id),titles={core:'基礎動作',food:'食物圖鑑',normal:'一般技能',intro:'雙向過場',portrait:'特寫過場',replay:'大招重播'};
+let who=0,move=3,savedY=0,origin;
+function tabs(el,labels,idx,action){el.replaceChildren();labels.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',idx===i);b.onclick=()=>action(i);el.append(b)})}
+function select(i,j){who=i;move=j;let [name,n,u,m]=rows[i],[label,path,note]=m[j];tabs($('cast'),rows.map(r=>r[0]),i,k=>select(k,j));tabs($('skills'),m.map(r=>r[0]),j,k=>select(i,k));$('preview').src=path;$('preview').alt=name+label;$('info').innerHTML='<strong>'+name+'　／　'+label+'</strong>　'+note}
+let play=null;
+function render(){
+ const key=location.hash.slice(1),v=$('view');play=null;v.replaceChildren();window.onkeydown=null;
+ if(!Object.hasOwn(titles,key)){$('home').hidden=false;$('detail').hidden=true;window.scrollTo(0,savedY);origin?.focus({preventScroll:true});return}
+ $('home').hidden=true;$('detail').hidden=false;$('heading').textContent=titles[key];window.scrollTo(0,0);$('back').focus({preventScroll:true});
+ if(key==='core'||key==='food'){v.innerHTML='<img alt="'+titles[key]+'" src="'+(key==='core'?'core.gif':'food.png')+'">';return}
+ v.innerHTML='<nav id="sub"></nav><div id="content"></div>';
+ function choose(i){
+ tabs($('sub'),rows.map(r=>r[0]),i,choose);let [name,n,u,m]=rows[i],c=$('content');
+ if(key==='normal'){c.innerHTML='<div id="gallery">'+m.slice(0,3).map(([l,p,h],j)=>'<h3>0'+(j+1)+'　'+l+'</h3><p>'+h+'</p><img src="'+p+'" alt="'+l+'">').join('')+'</div>';return}
+ let replay=key==='replay',side=move===4?2:1;
+ c.innerHTML='<h2>'+m[3][0].split('　')[0]+'</h2><div class="stage" id="canvas"></div><div class="row" id="controls"></div>';
+ play=(p,still=false)=>{side=p;let box=$('canvas'),dir=n+'-P'+p;
+ tabs($('controls'),['P1　左側施放','P2　右側施放',replay?'重播':'定格特寫'],p-1,k=>play(k===2?side:k+1,k===2));
+ if(replay){box.innerHTML='<img alt="'+name+'大招" src="'+u+'-P'+p+'.gif?t='+Date.now()+'">';return}
+ box.innerHTML='<img alt="舞台" src="'+dir+'-stage.png"><img alt="'+name+'特寫" src="'+dir+'-panel.png">';
+ const [bg,panel]=box.children;let x=p===1?-100:100;
+ if(still){bg.style.opacity=.24;return}
+ bg.animate([{opacity:1},{opacity:.24,offset:.12},{opacity:.24,offset:.88},{opacity:1}],1400);
+ panel.animate([{transform:'translateX('+x+'%)',easing:'ease-out'},{transform:'none',offset:.16},{transform:'none',offset:.86,easing:'ease-in'},{transform:'translateX('+(-x)+'%)'}],{duration:1100,delay:150,fill:'both'})
+ };play(side,key==='portrait')
+ }choose(who);
+ window.onkeydown=e=>{if(play&&['1','2'].includes(e.key))play(+e.key);if(e.key==='Escape')$('back').click()}
+}
+history.scrollRestoration='manual';
+$('home').addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();origin=a;savedY=window.scrollY;history.pushState({fromHome:true},'',a.hash);render()});
+$('back').onclick=()=>{if(history.state?.fromHome)history.back();else{history.replaceState(null,'',location.href.split('#')[0]);render()}};
+onpopstate=render;select(0,3);render()
+</script></html>
